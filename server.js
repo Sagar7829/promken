@@ -128,7 +128,7 @@ app.get('/', (req, res) => {
 
 
 const path = require('path');
-const app = express();
+
 
 // Parse JSON request bodies (needed for API requests)
 app.use(express.json());
