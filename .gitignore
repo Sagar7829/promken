@@ -1,0 +1,6 @@
+# Private environment variables
+.env
+.env.local
+
+# Dependency folders
+node_modules/

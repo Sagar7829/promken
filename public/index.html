@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Optimizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Promken</h1>
+      <p class="subtitle">Enhance your prompt, then trim it down to save tokens — powered by an LLM in two passes.</p>
+    </header>
+
+    <main class="app-main">
+      <section class="input-section">
+        <label for="prompt-input">Your raw prompt</label>
+        <textarea
+          id="prompt-input"
+          placeholder="e.g. write me a blog post about coffee"
+          rows="5"
+        ></textarea>
+        <button id="submit-btn">
+          <span id="btn-text">Enhance &amp; Optimize</span>
+        </button>
+        <p id="error-msg" class="error hidden"></p>
+      </section>
+
+      <section id="loading-panel" class="loading-panel hidden">
+        <div class="loading-icon">
+          <video id="vid-enhance" class="stage-video active" src="videos/token_enhancing.mp4" autoplay loop muted playsinline></video>
+          <video id="vid-optimize" class="stage-video" src="videos/token_saving.mp4" autoplay loop muted playsinline></video>
+        </div>
+        <p id="loading-stage" class="loading-stage">Enhancing your prompt&hellip;</p>
+        <p id="loading-sub" class="loading-sub">Warming up the model</p>
+        <div class="stage-track">
+          <span id="step-enhance" class="stage-dot active">1. Enhance</span>
+          <span class="stage-line"></span>
+          <span id="step-optimize" class="stage-dot">2. Optimize</span>
+        </div>
+      </section>
+
+      <section id="results" class="results hidden">
+        <div class="result-card">
+          <div class="result-header">
+            <h2>Original</h2>
+            <span id="tok-original" class="token-badge"></span>
+          </div>
+          <p id="out-original" class="result-text"></p>
+        </div>
+
+        <div class="result-card">
+          <div class="result-header">
+            <h2>Enhanced</h2>
+            <span id="tok-enhanced" class="token-badge"></span>
+          </div>
+          <p id="out-enhanced" class="result-text"></p>
+        </div>
+
+        <div class="result-card highlight">
+          <div class="result-header">
+            <h2>Token-Optimized</h2>
+            <span id="tok-optimized" class="token-badge"></span>
+          </div>
+          <p id="out-optimized" class="result-text"></p>
+          <button id="copy-btn" class="copy-btn">Copy optimized prompt</button>
+        </div>
+      </section>
+
+      <p id="savings" class="savings hidden"></p>
+    </main>
+
+    <footer class="app-footer">
+      <p>Token counts are estimates (~4 characters per token).</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
