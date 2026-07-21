@@ -120,8 +120,39 @@ app.listen(PORT, () => {
 });
 
 
+
+// Changes
 app.get('/', (req, res) => {
   res.send('Server is running!');
 });
 
+
+const express = require('express');
+const path = require('path');
+const app = express();
+
+// Parse JSON request bodies (needed for API requests)
+app.use(express.json());
+
+// 1. Serve static files (HTML, CSS, JS) from the 'public' folder
+app.use(express.static(path.join(__dirname, 'public')));
+
+// 2. Your API Endpoints / Backend Routes
+app.post('/api/data', (req, res) => {
+  // Your backend logic here
+  res.json({ message: 'Success' });
+});
+
+// 3. Serve main HTML file on root route
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// 4. Local server listener (for running locally with `node server.js`)
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
+
+// 5. Export for Vercel Serverless Functions
 module.exports = app;
