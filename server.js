@@ -118,3 +118,10 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.listen(PORT, () => {
   console.log(`Prompt Optimizer running at http://localhost:${PORT}`);
 });
+
+
+app.get('/', (req, res) => {
+  res.send('Server is running!');
+});
+
+module.exports = app;
