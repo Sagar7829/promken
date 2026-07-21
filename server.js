@@ -148,10 +148,7 @@ app.get('/', (req, res) => {
 });
 
 // 4. Local server listener (for running locally with `node server.js`)
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+
 
 // 5. Export for Vercel Serverless Functions
 module.exports = app;
